@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+target/
+
+# Build outputs
+dist/
+src-tauri/target/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Tauri
+src-tauri/WixTools/
+
+# Coverage
+tarpaulin-report.html
+cobertura.xml
+coverage/
+
+# Compiled binaries (keep source in cpp/)
+hello-world
+hello-world.exe

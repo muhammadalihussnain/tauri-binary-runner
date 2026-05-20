@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.0-dev libappindicator3-dev librsvg2-dev patchelf
+          npm install
+
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path=src-tauri/Cargo.toml --check
+
+      - name: Lint Rust
+        run: cargo clippy --manifest-path=src-tauri/Cargo.toml -- -D warnings
+
+      - name: Check JavaScript formatting
+        run: npx prettier --check src/
+
+      - name: Lint JavaScript
+        run: npx eslint src/
+
+      - name: Run Rust tests
+        run: cargo test --manifest-path=src-tauri/Cargo.toml --verbose
+
+      - name: Check test coverage
+        run: |
+          cargo install cargo-tarpaulin
+          cargo tarpaulin --manifest-path=src-tauri/Cargo.toml --out Xml --output-dir coverage
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./coverage/cobertura.xml
+          fail_ci_if_error: false

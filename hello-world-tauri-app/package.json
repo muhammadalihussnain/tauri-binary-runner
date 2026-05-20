@@ -1,0 +1,32 @@
+{
+  "name": "tauri-binary-runner",
+  "version": "1.0.0",
+  "description": "Cross-platform binary runner with Tauri",
+  "author": "Muhammad",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "test": "cargo test --manifest-path=src-tauri/Cargo.toml",
+    "test:verbose": "cargo test --manifest-path=src-tauri/Cargo.toml -- --nocapture",
+    "coverage": "cargo tarpaulin --manifest-path=src-tauri/Cargo.toml --out Html --output-dir coverage",
+    "lint:rust": "cargo clippy --manifest-path=src-tauri/Cargo.toml -- -D warnings",
+    "lint:js": "eslint src/",
+    "format:rust": "cargo fmt --manifest-path=src-tauri/Cargo.toml",
+    "format:js": "prettier --write src/",
+    "check:format:rust": "cargo fmt --manifest-path=src-tauri/Cargo.toml --check",
+    "check:format:js": "prettier --check src/",
+    "ci": "npm run check:format:rust && npm run check:format:js && npm run lint:rust && npm run lint:js && npm test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.5.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^1.5.0"
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cross-platform binary runner with Tauri"
+    />
+    <title>Tauri Binary Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>🚀 Tauri Binary Runner</h1>
+      <p class="subtitle">Cross-platform binary execution</p>
+
+      <div id="platform-info" class="info-box">
+        <strong>Platform:</strong> <span id="platform">Detecting...</span>
+      </div>
+
+      <button id="runBtn" class="btn">
+        <span>▶️ Run Binary</span>
+      </button>
+
+      <div id="status" class="status"></div>
+
+      <pre id="output" class="output">Ready to execute binary...</pre>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
