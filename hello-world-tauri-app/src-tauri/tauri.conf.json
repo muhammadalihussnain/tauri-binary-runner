@@ -19,9 +19,7 @@
     "bundle": {
       "active": true,
       "identifier": "com.tauri.binaryrunner",
-      "icon": [
-        "icons/icon.png"
-      ],
+      "icon": [],
       "resources": ["binaries/**"],
       "targets": "all"
     },
